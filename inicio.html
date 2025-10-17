@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Principal - José Martí</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0d47a1, #1a237e, #283593);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 1200px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 0.5em;
+            color: #ffeb3b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 2em;
+            color: #90caf9;
+        }
+
+        .options-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .option-card {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            width: 300px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .option-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-icon {
+            font-size: 4em;
+            margin-bottom: 1rem;
+            color: #ffeb3b;
+        }
+
+        .option-title {
+            font-size: 1.5em;
+            margin-bottom: 1rem;
+            color: #90caf9;
+        }
+
+        .option-description {
+            font-size: 1em;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .credits {
+            margin-top: 3rem;
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .options-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .option-card {
+                width: 90%;
+                max-width: 300px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>José Martí</h1>
+        <div class="subtitle">Héroe Nacional de Cuba y Apóstol de la Independencia</div>
+
+        <div class="options-container">
+            <a href="index.html" class="option-card">
+                <div class="option-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="option-title">Juego de Trivia</div>
+                <div class="option-description">
+                    Pon a prueba tus conocimientos sobre José Martí en este emocionante juego de preguntas y respuestas.
+                    ¡Demuestra cuánto sabes sobre el Apóstol!
+                </div>
+            </a>
+
+            <a href="gallery3d.html" class="option-card">
+                <div class="option-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <div class="option-title">Modelo 3D</div>
+                <div class="option-description">
+                    Explora una representación tridimensional interactiva de la estatua de José Martí.
+                    Gira, acércate y observa los detalles desde todos los ángulos.
+                </div>
+            </a>
+        </div>
+
+        <div class="credits">
+            <p>Desarrollado con ❤️ para honrar la memoria de José Martí</p>
+        </div>
+    </div>
+
+    <script>
+        // Añadir efecto de hover suave a las tarjetas
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>
